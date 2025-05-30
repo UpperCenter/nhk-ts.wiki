@@ -33,7 +33,7 @@ Thank you! See the [Sponsoring](Sponsoring) page for ways to support the project
 Some programmes have generic EPG descriptions that are the same for every viewing. The metadata lookup relies on a specific description for an episode in order to attempt to parse or match with TVDB. The blacklist also excludes "*Mini" content such as "Japanology Plus Mini" as these do not have useful TVDB metadata.
 
 ## The tool is regularly failing to identify any start / end boundaries. Why is this?
-- The intro or outro could be just outside of the detection range (i.e. `--start-window`). Try adjusting the window values and retry.
+The intro or outro could be just outside of the detection range (i.e. `--start-window`). Try adjusting the window values and retry.
 
 ## The tool is cutting legitimate part of the recording, why is this?
-- As above, but this should be fairly rare. Make sure your source `.ts` recordings are valid. There is a known issue with "Japans Top Inventions" which has a very dark intro segment that the tool struggles with.
+As above, but this should be fairly rare. Make sure your source `.ts` recordings are valid. There is a known issue with "Japans Top Inventions" which has a very dark intro segment that the tool struggles with.
