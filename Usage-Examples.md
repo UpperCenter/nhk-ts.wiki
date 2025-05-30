@@ -63,4 +63,14 @@ docker run --rm -v /recordings:/input -v /output:/output ghcr.io/uppercenter/nhk
 ## Use a Custom Metadata Cache Location
 ```sh
 docker run --rm -v /recordings:/input -v /output:/output -v /cache:/cache ghcr.io/uppercenter/nhk-ts:latest --input /input --output /output --metadata-cache /cache/metadata.json --yes
-``` 
+```
+
+## Custom Start/End Window for Non-Standard Recordings
+```sh
+docker run --rm -v /recordings:/input -v /output:/output ghcr.io/uppercenter/nhk-ts:latest \
+  --input /input \
+  --output /output \
+  --start-window 100 \
+  --end-window 230 \
+  --yes
+```

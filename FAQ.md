@@ -12,13 +12,28 @@ These tools are required for video and image analysis. The Docker image includes
 ## How do I get a TVDB API key?
 Register for an account at [TheTVDB](https://thetvdb.com/) and generate an API key in your profile settings.
 
-## My output files are empty or too short. What should I check?
-- Ensure your `.ts` and `.nfo` files are valid and paired
-- Check that the reference black/logo image is correct
-- Review the logs for errors or warnings
-
-## Can I use NHK-TS for non-NHK channels?
-The tool is optimised for NHK World Japan, but may work with other channels if you provide suitable reference images and metadata.
-
 ## Where can I get help or report bugs?
-Open an issue on the [GitHub repository](https://github.com/UpperCenter/nhk-ts/issues). 
+Open an issue on the [GitHub repository](https://github.com/UpperCenter/nhk-ts/issues).
+
+## Can I use this tool against my existing library / archive?
+No. NHK-TS is designed to work with new recordings that follow the expected file and metadata structure.
+
+## Are other channels supported other than NHK World Japan, such as NHK or any others?
+No. Only NHK World Japan is supported at this time.
+
+## Do I have to use TVHeadEnd?
+Technically no, but the tool expects `.ts` and `.nfo` files with specific parameters in order to parse and work properly. No support is given for other workflows.
+
+**Note:** You could technically use the black screen detection on non-TVHeadEnd recordings, but the pre- and post-recording padding must match what NHK-TS expects, or you must provide your own start and end analysis windows using the `--start-window` and `--end-window` flags. No support is given for this setup.
+
+## Can I give money?
+Yes! See the [Sponsoring](Sponsoring) page for ways to support the project.
+
+## What is blacklist.json for?
+Some programmes have generic EPG descriptions that are the same for every viewing. The metadata lookup relies on a specific description for an episode in order to attempt to parse or match with TVDB. The blacklist also excludes "*Mini" content such as "Japanology Plus Mini" as these do not have useful TVDB metadata.
+
+## The tool is regularly failing to identify any start / end boundaries. Why is this?
+- The intro or outro could be just outside of the detection range (i.e. `--start-window`). Try adjusting the window values and retry.
+
+## The tool is cutting legitimate part of the recording, why is this?
+- As above, but this should be fairly rare. Make sure your source `.ts` recordings are valid. There is a known issue with "Japans Top Inventions" which has a very dark intro segment that the tool struggles with.
