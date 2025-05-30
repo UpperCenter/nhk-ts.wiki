@@ -26,8 +26,8 @@ Technically no, but the tool expects `.ts` and `.nfo` files with specific parame
 
 **Note:** You could technically use the black screen detection on non-TVHeadEnd recordings, but the pre- and post-recording padding must match what NHK-TS expects, or you must provide your own start and end analysis windows using the `--start-window` and `--end-window` flags. No support is given for this setup.
 
-## Can I give money?
-Yes! See the [Sponsoring](Sponsoring) page for ways to support the project.
+## Shutup and take my money!?
+Thank you! See the [Sponsoring](Sponsoring) page for ways to support the project.
 
 ## What is blacklist.json for?
 Some programmes have generic EPG descriptions that are the same for every viewing. The metadata lookup relies on a specific description for an episode in order to attempt to parse or match with TVDB. The blacklist also excludes "*Mini" content such as "Japanology Plus Mini" as these do not have useful TVDB metadata.
