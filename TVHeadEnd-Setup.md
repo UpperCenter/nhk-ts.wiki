@@ -1,0 +1,143 @@
+# TVHeadEnd Setup
+
+This page details everything required to provide NHK-TS with the correct `.ts` and `.nfo` files. **Correct setup is critical for successful operation.**
+
+---
+
+## Tested Environment
+
+- **TVHeadEnd Version:** 4.3 (running in Docker)
+- **Recording Format:** MPEG-TS (`.ts`)
+- **EPG Data:** Valid and complete EPG data in TVHeadEnd is **essential** for accurate metadata and programme detection.
+
+---
+
+## Required Files
+
+- **.ts file:** The raw recording in MPEG-TS format
+- **.nfo file:** Metadata file generated via a custom post-processing script (see below)
+
+Both files must:
+
+- Be present in the same directory
+- Follow a consistent naming convention
+
+---
+
+## Generating the .nfo File (Post-Processing Script)
+
+A custom post-processing script is required to generate the `.nfo` file after each recording. This script also renames the `.ts` file for consistency.
+
+**Script (`rename_recording.sh`):**
+
+```bash
+#!/bin/bash
+
+# Arguments from Tvheadend
+ORIG_PATH="$1"      # Full path to original .ts file
+TITLE="$2"          # Programme title
+DESC="$3"           # Programme description
+CHANNEL="$4"        # Channel name
+
+# Get current server date
+CURRENT_DATE=$(date +'%Y-%m-%d')
+
+# Clean up title for safe filenames
+SAFE_TITLE=$(echo "$TITLE" | tr ' ' '_' | tr -cd '[:alnum:]_')
+
+# New filenames
+DIR=$(dirname "$ORIG_PATH")
+TS_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}.ts"
+NFO_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}.nfo"
+
+NEW_TS_PATH="${DIR}/${TS_FILENAME}"
+NEW_NFO_PATH="${DIR}/${NFO_FILENAME}"
+
+# Rename .ts file
+mv "$ORIG_PATH" "$NEW_TS_PATH"
+
+# Write metadata to .nfo
+cat <<EOF > "$NEW_NFO_PATH"
+Title: $TITLE
+Channel: $CHANNEL
+Date: $CURRENT_DATE
+Description: $DESC
+Original Filename: $(basename "$ORIG_PATH")
+EOF
+```
+
+**How it works:**
+
+- Receives arguments from TVHeadEnd (original file path, title, description, channel)
+- Renames the `.ts` file to a safe, consistent format
+- Creates a `.nfo` file with all required metadata fields
+
+---
+
+## TVHeadEnd Post-Processing Command
+
+Set the following as your post-processing command in TVHeadEnd:
+
+```
+/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c"
+```
+
+- Ensure the script is executable and accessible by TVHeadEnd
+- Place the script in a directory (e.g., `/recordings/`) that is writable by the TVHeadEnd container/service
+
+---
+
+## Example Directory Structure
+
+```
+/recordings
+  ├── Programme_Title_2024-05-01.ts
+  ├── Programme_Title_2024-05-01.nfo
+```
+
+---
+
+## EPG Data: Critical Requirement
+
+- NHK-TS relies on accurate EPG data for correct metadata extraction and programme matching
+- Ensure your TVHeadEnd instance is configured to fetch and maintain up-to-date EPG data for all relevant channels
+
+---
+
+## TVHeadEnd Recording Profile
+
+![TVHeadEnd Recording Profile Settings](./_img/recording-profile-settings.png)
+_Figure: Required TVHeadEnd recording profile settings for NHK-TS. Ensure your configuration matches these options for correct operation._
+
+### Important Settings Table
+
+| Setting                              | Recommended Value / Example                             | Notes                                                             |
+| ------------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Enabled**                          | ✓ (checked)                                             | Profile must be enabled                                           |
+| **Recording Format**                 | MPEG-TS (`.ts`)                                         | Essential for NHK-TS compatibility                                |
+| **Storage path**                     | `/recordings`                                           | Must match Docker or host path                                    |
+| **Make subdirectories per title**    | ✓ (checked)                                             | Helps with file organisation                                      |
+| **Use Windows-compatible filenames** | ✓ (checked)                                             | Avoids illegal filename characters                                |
+| **Tag files with metadata**          | ✓ (checked)                                             | Ensures metadata is embedded                                      |
+| **Post-processor command**           | `/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c"` | Required for .nfo generation and file renaming                    |
+| **EPG update window**                | 24 hrs                                                  | Ensures up-to-date EPG data                                       |
+| **Use EPG running state**            | ✓ (checked)                                             | Improves EPG accuracy                                             |
+| **Duplicate handling**               | Record all                                              | Ensures all scheduled recordings are kept                         |
+| **Pre-recording padding**            | 1 min                                                   | CRITICAL - must be set to enabled accurate black screen detection |
+| **Post-recording padding**           | 1 min                                                   | CRITICAL - must be set to enabled accurate black screen detection |
+| **File permissions**                 | 0664                                                    | Ensure files are accessible to NHK-TS and Docker                  |
+| **Directory permissions**            | 0775                                                    | Ensure directories are accessible to NHK-TS and Docker            |
+
+_Review all settings to ensure compatibility with your environment and NHK-TS requirements._
+
+---
+
+## Troubleshooting
+
+- If `.nfo` files are missing or incomplete, check the post-processing script and permissions
+- If EPG data is missing, NHK-TS will not be able to match or enrich metadata
+- Review TVHeadEnd and script logs for errors
+
+---
+
+**This setup is critical for NHK-TS to function correctly.**
