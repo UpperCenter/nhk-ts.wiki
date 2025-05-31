@@ -19,14 +19,62 @@ The easiest and most reliable way to use NHK-TS is via the official Docker image
    docker run --rm -v /path/to/recordings:/input -v /path/to/output:/output ghcr.io/uppercenter/nhk-ts:latest --input /input --output /output
    ```
 
-For more details and advanced options, see the [Docker Usage](Docker-Usage) page.
-
-**See the [Usage Examples](Usage-Examples) page for practical command-line examples.**
+For more details and advanced options, see the [Docker Usage](Docker-Usage) page and the [Usage Examples](Usage-Examples) page.
 
 ---
 
 ## Native Linux Installation (Advanced)
 
-If you are running Linux and prefer not to use Docker, you may install NHK-TS and its dependencies directly. See the project README for manual installation instructions. **Manual installation is not supported on Windows or macOS.**
+If you are running Linux and prefer not to use Docker, you may install NHK-TS and its dependencies directly.
+**Note: You may need to compile FFmpeg and ImageMagick from source or use a PPA (Personal Package Archive) to install the latest versions, depending on your distribution.**
+
+1. Install [Node.js](https://nodejs.org/) 22.x (or higher) using your system's package manager:
+   ```sh
+   # Ubuntu/Debian
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+   sudo apt-get install -y nodejs
+
+   # Fedora
+   sudo dnf install nodejs
+   ```
+
+2. Install [FFmpeg](https://ffmpeg.org/) 7.0 (or higher):
+   ```sh
+   # Ubuntu/Debian
+   sudo apt-get install ffmpeg
+
+   # Fedora
+   sudo dnf install ffmpeg
+   ```
+
+3. Install [ImageMagick](https://imagemagick.org/) 7.1 (or higher):
+   ```sh
+   # Ubuntu/Debian
+   sudo apt-get install imagemagick
+
+   # Fedora
+   sudo dnf install ImageMagick
+   ```
+
+4. Clone the NHK-TS repository:
+   ```sh
+   git clone https://github.com/uppercenter/nhk-ts.git
+   cd nhk-ts
+   ```
+
+5. Install dependencies:
+   ```sh
+   npm install
+   ```
+
+6. Build the application:
+   ```sh
+   npm run build
+   ```
+
+7. Start the application:
+   ```sh
+   node dist/index.js
+   ```
 
 **See the [Usage Examples](Usage-Examples) page for practical command-line examples.** 

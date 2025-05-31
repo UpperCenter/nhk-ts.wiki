@@ -2,13 +2,19 @@
 
 This page details everything required to provide NHK-TS with the correct `.ts` and `.nfo` files. **Correct setup is critical for successful operation.**
 
+While TVHeadEnd setup is outside the scope of this guide, you can find comprehensive setup instructions in these resources:
+- [LinuxServer.io TVHeadEnd Setup Guide](https://www.linuxserver.io/blog/2017-02-19-how-to-set-up-tvheadend-with-your-dvb-t2-receiver)
+- [FleetStack TVHeadEnd Server Guide](https://fleetstack.io/blog/setting-up-tvheadend-server-guide)
+
+These guides will help you get TVHeadEnd configured properly for use with NHK-TS. **You must follow these guides to ensure NHK-TS works correctly.**
+
 ---
 
-## Tested Environment
+## Required Environment
 
 - **TVHeadEnd Version:** 4.3 (running in Docker)
-- **Recording Format:** MPEG-TS (`.ts`)
 - **EPG Data:** Valid and complete EPG data in TVHeadEnd is **essential** for accurate metadata and programme detection.
+- **Recording Format:** MPEG-TS (`.ts`)
 
 ---
 
@@ -21,6 +27,8 @@ Both files must:
 
 - Be present in the same directory
 - Follow a consistent naming convention
+
+You can use the following post-processing script to generate the `.nfo` file:
 
 ---
 
@@ -101,6 +109,9 @@ Set the following as your post-processing command in TVHeadEnd:
 
 - NHK-TS relies on accurate EPG data for correct metadata extraction and programme matching
 - Ensure your TVHeadEnd instance is configured to fetch and maintain up-to-date EPG data for all relevant channels
+- For EPG data, you have two options:
+  1. Use your broadcast provider's native EPG data (recommended for accuracy)
+  2. Configure a third-party EPG provider like [WebGrab+Plus](https://www.webgrabplus.com/) or [XMLTV](https://xmltv.org/) for additional channels or backup
 
 ---
 
