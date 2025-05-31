@@ -77,4 +77,6 @@ If you are running Linux and prefer not to use Docker, you may install NHK-TS an
    node dist/index.js
    ```
 
+Refer to the [Development Guide](Development-Guide) page for more information on how to build and run the application.
+
 **See the [Usage Examples](Usage-Examples) page for practical command-line examples.** 
