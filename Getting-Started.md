@@ -2,8 +2,6 @@
 
 Welcome to NHK-TS! This guide will help you get up and running quickly.
 
-> **Important:** NHK-TS only runs natively on Linux. If you are using Windows or macOS, you **must** use the official Docker image.
-
 ## Recommended: Docker Quick Start (All Platforms)
 
 The easiest and most reliable way to use NHK-TS is via the official Docker image. This method ensures all dependencies (FFmpeg, ImageMagick, Node.js) are included and configured correctly.
@@ -23,9 +21,9 @@ For more details and advanced options, see the [Docker Usage](Docker-Usage) page
 
 ---
 
-## Native Linux Installation (Advanced)
+## Native Installation (Advanced)
 
-If you are running Linux and prefer not to use Docker, you may install NHK-TS and its dependencies directly.
+If you prefer not to use Docker, you may install NHK-TS and its dependencies directly.
 **Note: You may need to compile FFmpeg and ImageMagick from source or use a PPA (Personal Package Archive) to install the latest versions, depending on your distribution.**
 
 1. Install [Node.js](https://nodejs.org/) 22.x (or higher) using your system's package manager:
@@ -77,6 +75,16 @@ If you are running Linux and prefer not to use Docker, you may install NHK-TS an
    node dist/index.js
    ```
 
+### Verify Installation
+
+After installation, verify that all dependencies are available:
+
+```sh
+ffmpeg -version
+magick -version
+node --version
+```
+
 Refer to the [Development Guide](Development-Guide) page for more information on how to build and run the application.
 
-**See the [Usage Examples](Usage-Examples) page for practical command-line examples.** 
+**See the [Usage Examples](Usage-Examples) page for practical command-line examples.**

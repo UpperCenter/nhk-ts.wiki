@@ -42,21 +42,26 @@ A custom post-processing script is required to generate the `.nfo` file after ea
 #!/bin/bash
 
 # Arguments from Tvheadend
-ORIG_PATH="$1"      # Full path to original .ts file
-TITLE="$2"          # Programme title
-DESC="$3"           # Programme description
-CHANNEL="$4"        # Channel name
+ORIG_PATH="$1"           # Full path to original .ts file
+TITLE="$2"               # Programme title
+DESC="$3"                # Programme description
+CHANNEL="$4"             # Channel name
+START_TIME_UNIX="$5"     # Start time of recording in Unix timestamp
 
-# Get current server date
-CURRENT_DATE=$(date +'%Y-%m-%d')
+# Get current UTC date and time
+CURRENT_DATE=$(date -u +'%Y-%m-%d')
+CURRENT_TIME=$(date -u +'%H:%M:%S')
+
+# Convert start time to UTC
+START_TIME_UTC=$(date -u -d "@$START_TIME_UNIX" +'%H:%M:%S')
 
 # Clean up title for safe filenames
 SAFE_TITLE=$(echo "$TITLE" | tr ' ' '_' | tr -cd '[:alnum:]_')
 
 # New filenames
 DIR=$(dirname "$ORIG_PATH")
-TS_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}.ts"
-NFO_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}.nfo"
+TS_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}_${CURRENT_TIME}.ts"
+NFO_FILENAME="${SAFE_TITLE}_${CURRENT_DATE}_${CURRENT_TIME}.nfo"
 
 NEW_TS_PATH="${DIR}/${TS_FILENAME}"
 NEW_NFO_PATH="${DIR}/${NFO_FILENAME}"
@@ -69,9 +74,15 @@ cat <<EOF > "$NEW_NFO_PATH"
 Title: $TITLE
 Channel: $CHANNEL
 Date: $CURRENT_DATE
+Start Time (UTC): $START_TIME_UTC
+Recording Finished Time (UTC): $CURRENT_TIME
 Description: $DESC
 Original Filename: $(basename "$ORIG_PATH")
 EOF
+
+# Signal that recording is complete and ready for reboot
+sleep 5
+touch /config/recording-complete
 ```
 
 **How it works:**
@@ -87,7 +98,7 @@ EOF
 Set the following as your post-processing command in TVHeadEnd:
 
 ```
-/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c"
+/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c" "%S"
 ```
 
 - Ensure the script is executable and accessible by TVHeadEnd
@@ -130,7 +141,7 @@ _Figure: Required TVHeadEnd recording profile settings for NHK-TS. Ensure your c
 | **Make subdirectories per title**    | ✓ (checked)                                             | Helps with file organisation                                      |
 | **Use Windows-compatible filenames** | ✓ (checked)                                             | Avoids illegal filename characters                                |
 | **Tag files with metadata**          | ✓ (checked)                                             | Ensures metadata is embedded                                      |
-| **Post-processor command**           | `/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c"` | Required for .nfo generation and file renaming                    |
+| **Post-processor command**           | `/path/to/file/rename_recording.sh "%f" "%t" "%d" "%c" "%S"` | Required for .nfo generation and file renaming                    |
 | **EPG update window**                | 24 hrs                                                  | Ensures up-to-date EPG data                                       |
 | **Use EPG running state**            | ✓ (checked)                                             | Improves EPG accuracy                                             |
 | **Duplicate handling**               | Record all                                              | Ensures all scheduled recordings are kept                         |
